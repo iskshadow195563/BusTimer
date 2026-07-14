@@ -30,9 +30,13 @@ class EtaRepositoryImpl implements EtaRepository {
               final direction = row['dir']?.toString();
               final rowStop = row['stop']?.toString();
               final rowSequence = int.tryParse(row['seq']?.toString() ?? '');
+              final sequenceMatches =
+                  route.operator == BusOperator.citybus ||
+                  rowSequence == null ||
+                  rowSequence == stop.sequence;
               return direction == route.bound &&
                   (rowStop == null || rowStop == stop.id) &&
-                  (rowSequence == null || rowSequence == stop.sequence);
+                  sequenceMatches;
             })
             .map((row) => _fromRow(row, stop.id))
             .where((record) => record.etaSequence > 0)

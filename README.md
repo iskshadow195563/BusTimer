@@ -49,6 +49,8 @@ BusTimer 是使用 Native Flutter UI 製作的香港巴士實時到站時間 App
 - `https://rt.data.gov.hk/v2/transport/citybus/stop/{stop_id}`
 - `https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/{stop_id}/{route}`
 
+城巴 ETA 以官方路線、車站 ID 及方向欄位配對。城巴的路線車站與 ETA 資料集偶爾會為同一車站提供不同 `seq`，因此不會以跨資料集站序刪除本來有效的官方 ETA；九巴及龍運仍會按其路線 ETA 格式驗證站序。
+
 ### 運輸署路線及車費資料
 
 資料集：[公共交通路線及車費資料](https://data.gov.hk/tc-data/dataset/hk-td-tis_14-routes-fares-xml)
@@ -250,7 +252,7 @@ BusTimer 每 10 秒重新向官方端點請求一次；若上游資料時間戳�
 - 背景按實際裝置寬度解碼，不把完整 2560px 圖片長駐記憶體
 - ETA Provider 只通知選取車站與 ETA 區域
 
-目前測試涵蓋 ETA 格式、10 秒更新及生命週期、重複請求保護、相同 ETA List identity、搜尋前綴、最近搜尋順序、2,500 個方向搜尋低於 50ms、背景圖片比例／放大／損壞處理，以及路線卡片必要欄位。
+目前測試涵蓋 ETA 格式、10 秒更新及生命週期、重複請求保護、相同 ETA List identity、城巴跨資料集站序差異、九巴站序驗證、搜尋前綴、最近搜尋順序、2,500 個方向搜尋低於 50ms、背景圖片比例／放大／損壞處理，以及路線卡片必要欄位。
 
 ## 驗證
 
