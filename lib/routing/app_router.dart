@@ -3,8 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/models/bus_route.dart';
-import '../presentation/screens/home_screen.dart';
+import '../presentation/screens/about_screen.dart';
 import '../presentation/screens/background_crop_screen.dart';
+import '../presentation/screens/home_screen.dart';
 import '../presentation/screens/route_detail_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -16,6 +17,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/background-crop',
         builder: (context, state) => const BackgroundCropScreen(),
       ),
+      GoRoute(path: '/about', builder: (context, state) => const AboutScreen()),
       GoRoute(
         path: '/route',
         builder: (context, state) {

@@ -19,6 +19,7 @@ BusTimer 是使用 Native Flutter UI 製作的香港巴士實時到站時間 App
 - ETA 首次沒有有效時間時自動向官方 API 重刷新一次
 - 官方座標原生繪製的路線示意圖，不使用地圖 SDK
 - Loading、Empty、Error、Retry、Offline、No ETA 狀態
+- App 內完整私隱政策、公開資料來源及非官方應用程式聲明
 - 只提供繁體中文及淺色模式
 
 定位只在路線詳情頁前景進行單次讀取，不會在背景持續追蹤或保存使用者座標。若拒絕權限或關閉 GPS，仍可手動展開車站。自訂背景亦只在裝置內處理及保存，不會上傳到任何伺服器。
@@ -108,7 +109,15 @@ keyAlias=...
 keyPassword=...
 ```
 
-沒有此檔案時，release APK 會使用 debug key，方便本機直接安裝驗證；上架前必須改用私有 upload key。
+Google Play 正式版本必須使用妥善備份的 upload key，並啟用 Play App Signing。已簽署 AAB 的輸出位置為：
+
+```text
+build/app/outputs/bundle/release/app-release.aab
+```
+
+私隱政策公開網址：<https://iskshadow195563.github.io/BusTimer/privacy/>
+
+Google Play 所需的商店說明、資料安全草稿、素材及提交清單位於 `play_store/`。upload key、`android/key.properties` 及密碼不得提交到版本控制。
 
 ## iOS Build
 
@@ -156,7 +165,7 @@ lib/
 ├── presentation/
 │   ├── providers/      Riverpod dependency injection
 │   ├── viewmodels/     MVVM 狀態及操作
-│   ├── screens/        首頁、詳情頁及背景裁剪頁
+│   ├── screens/        首頁、詳情頁、背景裁剪及關於私隱頁
 │   └── widgets/        路線卡、車站卡、狀態及路線示意圖
 └── routing/            GoRouter
 ```
@@ -176,7 +185,7 @@ UI 不直接呼叫 API。`BusRepository` 是 Presentation 層唯一使用的巴�
 2. 系統相簿只回傳使用者選擇的一張相片；App 不提供相機或網絡上傳。
 3. 相片長邊先限制至 4096px，修正 EXIF 方向並轉成 JPEG，避免大圖令裁剪頁記憶體過高。
 4. 裁剪頁可移動、縮放及選擇螢幕比例、9:16、3:4、1:1 或自由比例。
-5. 裁剪結果以最高 1440px 短邊及 2560px 長邊輸出；過小圖片只作高品質插值放大，不進行 AI 補畫。
+5. 裁剪結果以最高 1440px 短邊及 2560px 長邊輸出；過小圖片只作高品質插值放大，不會生成額外圖像內容。
 6. 最終 JPEG quality 為 88，會移除 EXIF，並保存到 Application Support 目錄。SharedPreferences 只保存檔案路徑及裁剪比例。
 7. 新圖片成功寫入及保存偏好後才刪除舊圖片；取消、權限拒絕、損壞檔案或保存失敗均保留原背景。
 8. Android 若在相簿開啟期間回收 Activity，App 會透過 `retrieveLostData()` 恢復待裁剪圖片。

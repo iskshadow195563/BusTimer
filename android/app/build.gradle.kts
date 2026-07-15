@@ -3,7 +3,6 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
@@ -27,8 +26,6 @@ android {
 
     defaultConfig {
         applicationId = "hk.bustimer.bustimer"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -48,11 +45,9 @@ android {
 
     buildTypes {
         release {
-            // Local builds remain directly installable. CI/release builds use
-            // android/key.properties when a private production key is supplied.
-            signingConfig = signingConfigs.getByName(
-                if (hasReleaseKeystore) "release" else "debug"
-            )
+            if (hasReleaseKeystore) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 }

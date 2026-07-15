@@ -73,6 +73,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         children: [
           _HomeHeader(
             routeCount: state.routes.length,
+            onOpenAbout: () => context.push('/about'),
             onCustomizeBackground: _showBackgroundSettings,
           ),
           if (state.isOffline) const OfflineBanner(),
@@ -180,10 +181,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 class _HomeHeader extends StatelessWidget {
   const _HomeHeader({
     required this.routeCount,
+    required this.onOpenAbout,
     required this.onCustomizeBackground,
   });
 
   final int routeCount;
+  final VoidCallback onOpenAbout;
   final VoidCallback onCustomizeBackground;
 
   @override
@@ -223,28 +226,58 @@ class _HomeHeader extends StatelessWidget {
               ],
             ),
           ),
-          Tooltip(
-            message: '自訂背景',
-            child: Material(
-              color: Colors.white.withValues(alpha: 0.94),
-              borderRadius: BorderRadius.circular(18),
-              child: InkWell(
-                key: const ValueKey('customize-background-button'),
-                onTap: onCustomizeBackground,
-                borderRadius: BorderRadius.circular(18),
-                child: const SizedBox(
-                  width: 54,
-                  height: 54,
-                  child: Icon(
-                    Icons.wallpaper_rounded,
-                    color: AppColors.primary,
-                    size: 28,
-                  ),
-                ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _HeaderAction(
+                key: const ValueKey('about-button'),
+                tooltip: '關於與私隱',
+                icon: Icons.info_outline_rounded,
+                onTap: onOpenAbout,
               ),
-            ),
+              const SizedBox(width: 10),
+              _HeaderAction(
+                key: const ValueKey('customize-background-button'),
+                tooltip: '自訂背景',
+                icon: Icons.wallpaper_rounded,
+                onTap: onCustomizeBackground,
+              ),
+            ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _HeaderAction extends StatelessWidget {
+  const _HeaderAction({
+    super.key,
+    required this.tooltip,
+    required this.icon,
+    required this.onTap,
+  });
+
+  final String tooltip;
+  final IconData icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: Colors.white.withValues(alpha: 0.94),
+        borderRadius: BorderRadius.circular(18),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(18),
+          child: SizedBox(
+            width: 50,
+            height: 50,
+            child: Icon(icon, color: AppColors.primary, size: 26),
+          ),
+        ),
       ),
     );
   }

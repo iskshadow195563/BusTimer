@@ -1,0 +1,3 @@
+BusTimer upload certificate
+Alias: bustimer-upload
+SHA-256: 3C:A5:AE:63:41:EE:6A:6D:C6:FE:02:56:F6:0B:5E:CB:0E:C8:E6:58:C8:71:DA:56:4C:56:A5:2B:88:BB:4F:8E
